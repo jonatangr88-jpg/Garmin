@@ -1,2 +1,2 @@
 # Hybrid 265S
-Proyecto Garmin Connect IQ: esfera diaria y tres campos de carrera. Código experimental; no se considera instalable hasta superar la compilación.
+Prototipo de cuatro aplicaciones Connect IQ. Las métricas avanzadas y personalización están pendientes. Compilación no verificada.

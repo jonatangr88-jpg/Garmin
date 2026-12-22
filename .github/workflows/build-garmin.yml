@@ -1,0 +1,28 @@
+name: Build Garmin
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: DuckSoft/setup-connectiq-actions@v1
+        with:
+          sdk-version: '9.2.0'
+      - run: |
+          openssl genrsa -out key.pem 4096
+          openssl pkcs8 -topk8 -inform PEM -outform DER -in key.pem -out key.der -nocrypt
+          mkdir -p dist
+          for app in Diaria Aerobico 5K10K Hibrida; do
+            (cd "$app" && monkeyc -f monkey.jungle -d fr265s -o "../dist/Hybrid-$app.prg" -y ../key.der -w)
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hybrid265S-PRG
+          path: dist/*.prg
+          if-no-files-found: error
